@@ -39,9 +39,9 @@ Search by description, item code, or barcode. Type keywords in any order, press 
 
 Settings persist on the current browser. They control inactive search results, the separate XXXXX description filter, and the open product refresh interval. The default refresh is 15 seconds. Stock totals sum the configured branches in the base UOM. Equivalent quantities and packaging breakdowns are derived from that same stock balance.
 
-### Local AutoCount snapshots
+### AutoCount snapshot for barcode testing
 
-Private snapshot files in `local-snapshots/` are available through the mock provider during local development. The product displays the source and snapshot date, with reported stock counts and base-unit totals in separate columns. Standard production and GitHub Pages builds exclude the local snapshots. The folder is Git-ignored. Leave it out of manual GitHub uploads as well.
+The supplied Baygon item 1443 snapshot is included in the mock catalog and GitHub Pages build for testing. Its source file is `src/mocks/baygon-snapshot.json`. Search for `1443` or `BAYGON`, or scan `9555222602057` (TIN) or `249555222602057` (PETI). The product displays the AutoCount snapshot date of 15 December 2026 and the original reported stock counts, including the company total of 593 TIN. Refresh reads this fixed snapshot through the mock provider.
 
 ## Scan with a phone camera
 

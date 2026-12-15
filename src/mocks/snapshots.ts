@@ -1,4 +1,5 @@
 import type { ProductDetails, StockQuantity } from '../models/inventory';
+import baygonSnapshot from './baygon-snapshot.json';
 
 const priceFields = ['sellingPrice', 'price2', 'price3', 'price4', 'price5', 'price6'] as const;
 type SnapshotUom = Record<(typeof priceFields)[number], number | null> & {
@@ -64,9 +65,4 @@ function adaptSnapshot(source: AutoCountSnapshot): Omit<ProductDetails, 'retriev
   };
 }
 
-const includeSnapshots = import.meta.env.DEV && (import.meta.env.MODE === 'development' || import.meta.env.MODE === 'test');
-const snapshotFiles = includeSnapshots
-  ? import.meta.glob<AutoCountSnapshot>('../../local-snapshots/*.json', { eager: true, import: 'default' })
-  : {};
-
-export const snapshotProducts = Object.values(snapshotFiles).map(adaptSnapshot);
+export const snapshotProducts = [adaptSnapshot(baygonSnapshot)];

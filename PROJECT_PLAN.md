@@ -30,6 +30,8 @@ Phase 1.1 prepares the existing Product Enquiry and Stock Balance app for physic
 
 ## Outstanding
 
+The user-approved Baygon snapshot is now included in the GitHub Pages mock catalog for phone testing. Both barcode mappings and reported stock totals are covered by automated tests.
+
 - Verify physical barcode scanning on Android Chrome and iPhone Safari with trusted HTTPS. Record user-confirmed results for all four printed formats. Desktop browser automation and TLS checks do not count as physical device results.
 - Confirm AutoCount source fields, branch location mappings, pricing semantics, stock rules, and SDK compatibility with the AutoCount dealer.
 - Implement and verify the self-hosted read-only backend, reconcile its numbers to AutoCount reports, and establish authentication and network controls before pilot use with live data.
