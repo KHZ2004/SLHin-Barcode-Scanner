@@ -25,12 +25,19 @@ export interface SellingPrice {
   amount: DecimalText;
   decimalPlaces?: number;
 }
-export interface BranchStockBalance { branchCode: string; baseQuantity: DecimalText }
+export interface StockQuantity {
+  baseQuantity: DecimalText;
+  reportedQuantities?: Partial<Record<string, DecimalText>>;
+}
+export interface BranchStockBalance extends StockQuantity { branchCode: string }
+export interface ProductSnapshot { source: string; date: string }
 export interface ProductDetails extends Product {
   classification: ProductClassification;
   uoms: ProductUom[];
   prices: SellingPrice[];
   stock: BranchStockBalance[];
+  stockTotal?: StockQuantity;
+  snapshot?: ProductSnapshot;
   retrievedAt: string;
 }
 export type MatchKind = 'barcode' | 'item-code' | 'keyword';

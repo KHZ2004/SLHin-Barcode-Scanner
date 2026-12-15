@@ -39,6 +39,10 @@ Search by description, item code, or barcode. Type keywords in any order, press 
 
 Settings persist on the current browser. They control inactive search results, the separate XXXXX description filter, and the open product refresh interval. The default refresh is 15 seconds. Stock totals sum the configured branches in the base UOM. Equivalent quantities and packaging breakdowns are derived from that same stock balance.
 
+### Local AutoCount snapshots
+
+Private snapshot files in `local-snapshots/` are available through the mock provider during local development. The product displays the source and snapshot date, with reported stock counts and base-unit totals in separate columns. Standard production and GitHub Pages builds exclude the local snapshots. The folder is Git-ignored. Leave it out of manual GitHub uploads as well.
+
 ## Scan with a phone camera
 
 The scanner reads video frames continuously using ZXing and the browser MediaDevices API. Supported formats are EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, and ITF including ITF-14. The scanner passes the exact text supplied by the decoder to the provider. Camera switching, torch, autofocus, zoom, and vibration depend on what the device and browser expose. [ZXing Browser](https://github.com/zxing-js/browser) · [MDN camera access](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)

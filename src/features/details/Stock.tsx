@@ -13,6 +13,37 @@ function Balance({ value, places }: { value: string | null; places?: number }) {
   </span>;
 }
 
+function ReportedStock({ product, branches }: { product: ProductDetails; branches: Branch[] }) {
+  const balances = new Map(product.stock.map(balance => [balance.branchCode, balance]));
+  return <section className="card data-card" aria-labelledby="stock-balance">
+    <div className="section-heading">
+      <div className="section-icon"><Warehouse size={19} /></div>
+      <div><h2 id="stock-balance">Stock Balance</h2><p>Reported branch balances and company total</p></div>
+    </div>
+    <table className="stock-table">
+      <thead><tr><th scope="col">Branch</th>
+        {product.uoms.map(unit => <th key={unit.name} scope="col">{unit.name}</th>)}
+        <th scope="col">Total {product.baseUom}</th>
+      </tr></thead>
+      <tbody>
+        {branches.map(({ code, name }) => {
+          const balance = balances.get(code);
+          return <tr key={code}>
+            <th scope="row"><span className="branch-code">{code}</span><span>{name}</span></th>
+            {product.uoms.map(unit => <td key={unit.name}><Balance value={balance?.reportedQuantities?.[unit.name] ?? null} /></td>)}
+            <td><Balance value={balance?.baseQuantity ?? null} /></td>
+          </tr>;
+        })}
+      </tbody>
+      <tfoot><tr><th scope="row">Company total</th>
+        {product.uoms.map(unit => <td key={unit.name}><Balance value={product.stockTotal?.reportedQuantities?.[unit.name] ?? null} /></td>)}
+        <td><Balance value={product.stockTotal?.baseQuantity ?? null} /></td>
+      </tr></tfoot>
+    </table>
+    <p className="table-note">UOM columns show the quantities in the snapshot. Total {product.baseUom} includes stock in all units.</p>
+  </section>;
+}
+
 export function Stock({ product, branches }: { product: ProductDetails; branches: Branch[] }) {
   const choices = product.uoms.filter(unit => !unit.isBase && validConversion(unit.conversion));
   const [chosen, setChosen] = useState<string>();
@@ -23,6 +54,8 @@ export function Stock({ product, branches }: { product: ProductDetails; branches
     branchCode: branch.code, baseQuantity: balances.get(branch.code) ?? '0',
   }))).toFixed() : null;
   const rows = branches.map(branch => ({ ...branch, value: balances.get(branch.code) ?? null }));
+
+  if (product.snapshot) return <ReportedStock product={product} branches={branches} />;
 
   return <section className="card data-card" aria-labelledby="stock-balance">
     <div className="section-heading">

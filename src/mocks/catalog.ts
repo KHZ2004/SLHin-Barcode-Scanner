@@ -1,5 +1,6 @@
 import type { Branch, ProductDetails } from '../models/inventory';
 import { barcodeTestFixtures, gtin } from './barcodeTestFixtures';
+import { snapshotProducts } from './snapshots';
 
 export { gtin } from './barcodeTestFixtures';
 
@@ -37,7 +38,7 @@ const samples: Sample[] = [
   ['XXXXX Sirap Ros 1L', null, 'Minuman', null, [['BTL','1','5.50']], ['13','0','0','0']],
 ];
 
-export const products: Omit<ProductDetails, 'retrievedAt'>[] = samples.map(
+const fictionalProducts: Omit<ProductDetails, 'retrievedAt'>[] = samples.map(
   ([description, brand, group, itemClass, units, quantities, active = true], index) => {
     const id = String(index + 1).padStart(3, '0');
     const itemCode = 'DEMO' + id;
@@ -65,3 +66,5 @@ export const products: Omit<ProductDetails, 'retrievedAt'>[] = samples.map(
     };
   },
 );
+
+export const products = [...fictionalProducts, ...snapshotProducts];

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { ScanBarcode, Search, Settings, FlaskConical } from 'lucide-react';
 import { inventory } from '../config/inventory';
+import { snapshotProducts } from '../mocks/snapshots';
 import { PreferencesContext, readPreferences, settingsKey } from '../hooks/settings';
 
 const navigation = [
@@ -35,6 +36,8 @@ export function AppLayout() {
       </div>
     </header>
     <main className="frame main" id="main" tabIndex={-1}><Outlet /></main>
-    <footer className="frame footer"><span>SLH Smart Stock</span><span>{inventory.mode === 'mock' ? 'Sample inventory · Fictional stock and prices' : 'Inventory enquiry'}</span></footer>
+    <footer className="frame footer"><span>SLH Smart Stock</span><span>{inventory.mode === 'mock'
+      ? snapshotProducts.length ? 'Fictional samples and dated AutoCount snapshots' : 'Sample inventory · Fictional stock and prices'
+      : 'Inventory enquiry'}</span></footer>
   </PreferencesContext.Provider>;
 }

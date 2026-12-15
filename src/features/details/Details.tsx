@@ -11,6 +11,8 @@ const classifications: [keyof ProductClassification, string][] = [
   ['group', 'Item Group'], ['type', 'Item Type'], ['brand', 'Item Brand'], ['category', 'Item Category'], ['class', 'Item Class'],
 ];
 
+const snapshotDateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
 export function Details({ product, branches, barcode, matchedUoms, stale, fetching, online, refresh }: {
   product: ProductDetails; branches: Branch[]; barcode: string; matchedUoms: string[];
   stale: boolean; fetching: boolean; online: boolean; refresh: () => void;
@@ -42,7 +44,10 @@ export function Details({ product, branches, barcode, matchedUoms, stale, fetchi
       <dl className="classification">
         {classifications.map(([key, label]) => <div key={key}><dt>{label}</dt><dd>{product.classification[key] || '—'}</dd></div>)}
       </dl>
-      <div className="retrieval"><Clock3 size={15} /><span>Retrieved <time dateTime={product.retrievedAt}>{retrievalTime(product.retrievedAt)}</time></span>
+      <div className="retrieval"><Clock3 size={15} />
+        {product.snapshot ? <span>{product.snapshot.source} · <time dateTime={product.snapshot.date}>
+          {snapshotDateFormat.format(new Date(product.snapshot.date))}
+        </time></span> : <span>Retrieved <time dateTime={product.retrievedAt}>{retrievalTime(product.retrievedAt)}</time></span>}
         {barcode && <Link className="btn secondary compact" to="/scanner"><ScanBarcode size={16} />Scan Again</Link>}
       </div>
     </section>
