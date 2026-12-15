@@ -1,0 +1,1634 @@
+{
+  "branches": [
+    {
+      "code": "DM",
+      "name": "Demit",
+      "displayOrder": 1
+    },
+    {
+      "code": "PH",
+      "name": "Pasir Hor",
+      "displayOrder": 2
+    },
+    {
+      "code": "WB",
+      "name": "Wakaf Bharu",
+      "displayOrder": 3
+    },
+    {
+      "code": "TJ",
+      "name": "Tunjong",
+      "displayOrder": 4
+    }
+  ],
+  "products": [
+    {
+      "itemCode": "DEMO001",
+      "description": "Gula Prai 1KG X 24",
+      "active": true,
+      "brand": "Prai",
+      "imageUrl": null,
+      "baseUom": "PCS",
+      "classification": {
+        "group": "Gula",
+        "brand": "Prai",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Sugar"
+      },
+      "uoms": [
+        {
+          "name": "PCS",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000102",
+              "uom": "PCS"
+            },
+            {
+              "value": "029000010017",
+              "uom": "PCS"
+            }
+          ]
+        },
+        {
+          "name": "PACK",
+          "conversion": "6",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000119",
+              "uom": "PACK"
+            },
+            {
+              "value": "SLH-PACK-001",
+              "uom": "PACK"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "24",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000126",
+              "uom": "CTN"
+            },
+            {
+              "value": "10002900000125",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PCS",
+          "amount": "3.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "PACK",
+          "amount": "17.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "65.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "64.50",
+          "branchCode": "PH",
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "62.00",
+          "branchCode": null,
+          "level": {
+            "code": "BULK",
+            "name": "Bulk",
+            "isDefault": false
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "2880"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "1920"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "1452"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "2160"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO002",
+      "description": "Maggi Tomyam Pack 5 × 80G",
+      "active": true,
+      "brand": "Maggi",
+      "imageUrl": null,
+      "baseUom": "PACK",
+      "classification": {
+        "group": "Mi segera",
+        "brand": "Maggi",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Instant noodles"
+      },
+      "uoms": [
+        {
+          "name": "PACK",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000201",
+              "uom": "PACK"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "12",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000218",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PACK",
+          "amount": "5.90",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "66.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "148"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "72"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "-3"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "0"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO003",
+      "description": "Spritzer Mineral Water 1.5L",
+      "active": true,
+      "brand": "Spritzer",
+      "imageUrl": null,
+      "baseUom": "BTL",
+      "classification": {
+        "group": "Minuman",
+        "brand": "Spritzer",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Mineral water"
+      },
+      "uoms": [
+        {
+          "name": "BTL",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000300",
+              "uom": "BTL"
+            },
+            {
+              "value": "20012342",
+              "uom": "BTL"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "12",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000317",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "BTL",
+          "amount": "2.25",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "24.50",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "316"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "48"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "122"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO004",
+      "description": "Gold Coin Krimer Manis 500G",
+      "active": true,
+      "brand": "Gold Coin",
+      "imageUrl": null,
+      "baseUom": "TIN",
+      "classification": {
+        "group": "Tenusu",
+        "brand": "Gold Coin",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Creamer"
+      },
+      "uoms": [
+        {
+          "name": "TIN",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000409",
+              "uom": "TIN"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "48",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000416",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "TIN",
+          "amount": "3.40",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "145.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "96"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "31"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "89"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO005",
+      "description": "Kimball Spaghetti 400G",
+      "active": true,
+      "brand": "Kimball",
+      "imageUrl": null,
+      "baseUom": "PKT",
+      "classification": {
+        "group": "Pasta",
+        "brand": "Kimball",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Dried pasta"
+      },
+      "uoms": [
+        {
+          "name": "PKT",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000508",
+              "uom": "PKT"
+            },
+            {
+              "value": "2002900000607",
+              "uom": "PKT"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "20",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000515",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PKT",
+          "amount": "3.70",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "69.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "80"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "120"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "33"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "18"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO006",
+      "description": "Cactus Mineral Water 500ML",
+      "active": true,
+      "brand": "Cactus",
+      "imageUrl": null,
+      "baseUom": "BTL",
+      "classification": {
+        "group": "Minuman",
+        "brand": "Cactus",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Mineral water"
+      },
+      "uoms": [
+        {
+          "name": "BTL",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000607",
+              "uom": "BTL"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "24",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000614",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "BTL",
+          "amount": "1.15",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "19.90",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "507"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "125"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "44"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "231"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO007",
+      "description": "Nabati Wafer Cheese 145G",
+      "active": true,
+      "brand": "Nabati",
+      "imageUrl": null,
+      "baseUom": "PKT",
+      "classification": {
+        "group": "Snek",
+        "brand": "Nabati",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Wafers"
+      },
+      "uoms": [
+        {
+          "name": "PKT",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000706",
+              "uom": "PKT"
+            }
+          ]
+        },
+        {
+          "name": "BOX",
+          "conversion": "6",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000713",
+              "uom": "BOX"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "30",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000720",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PKT",
+          "amount": "4.20",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "BOX",
+          "amount": "23.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "108.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "126"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "91"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "24"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "78"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO008",
+      "description": "Hup Seng Cream Crackers 428G",
+      "active": true,
+      "brand": "Hup Seng",
+      "imageUrl": null,
+      "baseUom": "PKT",
+      "classification": {
+        "group": "Biskut",
+        "brand": "Hup Seng",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Crackers"
+      },
+      "uoms": [
+        {
+          "name": "PKT",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000805",
+              "uom": "PKT"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "12",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000812",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PKT",
+          "amount": "6.20",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "69.90",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "63"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "48"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "30"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "16"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO009",
+      "description": "Prego Pasta Sauce Traditional 300G",
+      "active": true,
+      "brand": "Prego",
+      "imageUrl": null,
+      "baseUom": "BTL",
+      "classification": {
+        "group": "Sos",
+        "brand": "Prego",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Pasta sauce"
+      },
+      "uoms": [
+        {
+          "name": "BTL",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900000904",
+              "uom": "BTL"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "12",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900000911",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "BTL",
+          "amount": "7.80",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "88.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "15"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "30"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "21"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO010",
+      "description": "Yeo’s Chrysanthemum Tea 250ML",
+      "active": true,
+      "brand": "Yeo’s",
+      "imageUrl": null,
+      "baseUom": "PCS",
+      "classification": {
+        "group": "Minuman",
+        "brand": "Yeo’s",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Boxed drinks"
+      },
+      "uoms": [
+        {
+          "name": "PCS",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001000",
+              "uom": "PCS"
+            }
+          ]
+        },
+        {
+          "name": "PACK",
+          "conversion": "6",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900001017",
+              "uom": "PACK"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "24",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900001024",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PCS",
+          "amount": "1.40",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "PACK",
+          "amount": "7.85",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "28.80",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "280"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "124"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "44"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "0"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO011",
+      "description": "Daia Detergent Floral 2.3KG",
+      "active": true,
+      "brand": "Daia",
+      "imageUrl": null,
+      "baseUom": "BAG",
+      "classification": {
+        "group": "Pencuci",
+        "brand": "Daia",
+        "type": "Household",
+        "category": "Wholesale",
+        "class": "Laundry"
+      },
+      "uoms": [
+        {
+          "name": "BAG",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001109",
+              "uom": "BAG"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "6",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900001116",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "BAG",
+          "amount": "13.50",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "75.50",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "21"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "-2"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "42"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "14"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO012",
+      "description": "Kopiko Coffee Candy 150G",
+      "active": true,
+      "brand": "Kopiko",
+      "imageUrl": null,
+      "baseUom": "PKT",
+      "classification": {
+        "group": "Gula-gula",
+        "brand": "Kopiko",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Candy"
+      },
+      "uoms": [
+        {
+          "name": "PKT",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001208",
+              "uom": "PKT"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "24",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900001215",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PKT",
+          "amount": "4.10",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "90.40",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "81"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "5"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "49"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO013",
+      "description": "Tepung Gandum Cap Sauh 1KG",
+      "active": true,
+      "brand": "Cap Sauh",
+      "imageUrl": null,
+      "baseUom": "PKT",
+      "classification": {
+        "group": "Tepung",
+        "brand": "Cap Sauh",
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Flour"
+      },
+      "uoms": [
+        {
+          "name": "PKT",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001307",
+              "uom": "PKT"
+            }
+          ]
+        },
+        {
+          "name": "BAG",
+          "conversion": "10",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900001314",
+              "uom": "BAG"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PKT",
+          "amount": "3.15",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "BAG",
+          "amount": "29.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "106"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "44"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "62"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "53"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO014",
+      "description": "Beras Putih Timbang",
+      "active": true,
+      "brand": null,
+      "imageUrl": null,
+      "baseUom": "KG",
+      "classification": {
+        "group": "Beras",
+        "brand": null,
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": null
+      },
+      "uoms": [
+        {
+          "name": "KG",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001406",
+              "uom": "KG"
+            }
+          ]
+        },
+        {
+          "name": "BAG",
+          "conversion": "25",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900001413",
+              "uom": "BAG"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "KG",
+          "amount": "4.25",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "BAG",
+          "amount": "100.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "81.375"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "0.125"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "-2.5"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "49.25"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO015",
+      "description": "Garam Halus 500G",
+      "active": true,
+      "brand": null,
+      "imageUrl": null,
+      "baseUom": "PKT",
+      "classification": {
+        "group": "Garam",
+        "brand": null,
+        "type": "Grocery",
+        "category": null,
+        "class": null
+      },
+      "uoms": [
+        {
+          "name": "PKT",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001505",
+              "uom": "PKT"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PKT",
+          "amount": "1.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "110"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "40"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "14"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO016",
+      "description": "XXXXX Teh Wangi 100G",
+      "active": false,
+      "brand": null,
+      "imageUrl": null,
+      "baseUom": "PKT",
+      "classification": {
+        "group": "Minuman",
+        "brand": null,
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Tea"
+      },
+      "uoms": [
+        {
+          "name": "PKT",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001604",
+              "uom": "PKT"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "PKT",
+          "amount": "3.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "0"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO017",
+      "description": "Sardin Sos Tomato 155G",
+      "active": false,
+      "brand": null,
+      "imageUrl": null,
+      "baseUom": "TIN",
+      "classification": {
+        "group": "Makanan tin",
+        "brand": null,
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": "Sardines"
+      },
+      "uoms": [
+        {
+          "name": "TIN",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001703",
+              "uom": "TIN"
+            }
+          ]
+        },
+        {
+          "name": "CTN",
+          "conversion": "50",
+          "isBase": false,
+          "barcodes": [
+            {
+              "value": "2002900001710",
+              "uom": "CTN"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "TIN",
+          "amount": "3.90",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        },
+        {
+          "uom": "CTN",
+          "amount": "175.00",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "64"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "14"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "-1"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "0"
+        }
+      ]
+    },
+    {
+      "itemCode": "DEMO018",
+      "description": "XXXXX Sirap Ros 1L",
+      "active": true,
+      "brand": null,
+      "imageUrl": null,
+      "baseUom": "BTL",
+      "classification": {
+        "group": "Minuman",
+        "brand": null,
+        "type": "Grocery",
+        "category": "Wholesale",
+        "class": null
+      },
+      "uoms": [
+        {
+          "name": "BTL",
+          "conversion": "1",
+          "isBase": true,
+          "barcodes": [
+            {
+              "value": "2002900001802",
+              "uom": "BTL"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "BTL",
+          "amount": "5.50",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          }
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "13"
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "0"
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "0"
+        }
+      ]
+    },
+    {
+      "itemCode": "1443",
+      "description": "BAYGON COCKROACH CONTROL 570MLX24",
+      "active": true,
+      "brand": null,
+      "imageUrl": null,
+      "baseUom": "TIN",
+      "classification": {
+        "group": "PEST CON",
+        "type": "CARTEL DISTR",
+        "brand": null,
+        "category": null,
+        "class": null
+      },
+      "uoms": [
+        {
+          "name": "TIN",
+          "isBase": true,
+          "conversion": "1",
+          "barcodes": [
+            {
+              "value": "9555222602057",
+              "uom": "TIN"
+            }
+          ]
+        },
+        {
+          "name": "PETI",
+          "isBase": false,
+          "conversion": "24",
+          "barcodes": [
+            {
+              "value": "249555222602057",
+              "uom": "PETI"
+            }
+          ]
+        }
+      ],
+      "prices": [
+        {
+          "uom": "TIN",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          },
+          "amount": "16.3"
+        },
+        {
+          "uom": "TIN",
+          "branchCode": null,
+          "level": {
+            "code": "price2",
+            "name": "Price 2",
+            "isDefault": false
+          },
+          "amount": "16.3"
+        },
+        {
+          "uom": "TIN",
+          "branchCode": null,
+          "level": {
+            "code": "price3",
+            "name": "Price 3",
+            "isDefault": false
+          },
+          "amount": "16.3"
+        },
+        {
+          "uom": "PETI",
+          "branchCode": null,
+          "level": {
+            "code": "DEFAULT",
+            "name": "Default",
+            "isDefault": true
+          },
+          "amount": "378"
+        },
+        {
+          "uom": "PETI",
+          "branchCode": null,
+          "level": {
+            "code": "price2",
+            "name": "Price 2",
+            "isDefault": false
+          },
+          "amount": "378"
+        },
+        {
+          "uom": "PETI",
+          "branchCode": null,
+          "level": {
+            "code": "price3",
+            "name": "Price 3",
+            "isDefault": false
+          },
+          "amount": "378"
+        }
+      ],
+      "stock": [
+        {
+          "branchCode": "DM",
+          "baseQuantity": "305",
+          "reportedQuantities": {
+            "TIN": "17",
+            "PETI": "12"
+          }
+        },
+        {
+          "branchCode": "PH",
+          "baseQuantity": "35",
+          "reportedQuantities": {
+            "TIN": "11",
+            "PETI": "1"
+          }
+        },
+        {
+          "branchCode": "WB",
+          "baseQuantity": "105",
+          "reportedQuantities": {
+            "TIN": "9",
+            "PETI": "4"
+          }
+        },
+        {
+          "branchCode": "TJ",
+          "baseQuantity": "148",
+          "reportedQuantities": {
+            "TIN": "4",
+            "PETI": "6"
+          }
+        }
+      ],
+      "stockTotal": {
+        "baseQuantity": "593",
+        "reportedQuantities": {
+          "TIN": "41",
+          "PETI": "23"
+        }
+      },
+      "snapshot": {
+        "source": "AutoCount 2.2 Snapshot",
+        "date": "2026-12-15"
+      }
+    }
+  ]
+}
