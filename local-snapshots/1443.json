@@ -1,0 +1,48 @@
+{
+  "itemCode": "1443",
+  "description": "BAYGON COCKROACH CONTROL 570MLX24",
+  "description2": "",
+  "itemGroup": "PEST CON",
+  "itemType": "CARTEL DISTR",
+  "itemBrand": null,
+  "itemCategory": null,
+  "itemClass": null,
+  "baseUom": "TIN",
+  "isActive": true,
+  "stockControl": true,
+  "hasBatchNo": false,
+  "uoms": [
+    {
+      "uom": "TIN",
+      "conversionRate": 1,
+      "barcode": "9555222602057",
+      "sellingPrice": 16.30,
+      "price2": 16.30,
+      "price3": 16.30,
+      "price4": null,
+      "price5": null,
+      "price6": null
+    },
+    {
+      "uom": "PETI",
+      "conversionRate": 24,
+      "barcode": "249555222602057",
+      "sellingPrice": 378.00,
+      "price2": 378.00,
+      "price3": 378.00,
+      "price4": null,
+      "price5": null,
+      "price6": null
+    }
+  ],
+  "branchStocks": [
+    { "branchCode": "DM", "branchName": "Demit", "PETI": 12, "TIN": 17, "baseQuantity": 305 },
+    { "branchCode": "PH", "branchName": "Pasir Hor", "PETI": 1, "TIN": 11, "baseQuantity": 35 },
+    { "branchCode": "WB", "branchName": "Wakaf Bharu", "PETI": 4, "TIN": 9, "baseQuantity": 105 },
+    { "branchCode": "TJ", "branchName": "Tunjong", "PETI": 6, "TIN": 4, "baseQuantity": 148 }
+  ],
+  "totalStock": { "PETI": 23, "TIN": 41, "baseQuantity": 593 },
+  "currency": "MYR",
+  "dataSource": "AutoCount 2.2 Snapshot",
+  "snapshotDate": "2026-12-15"
+}
