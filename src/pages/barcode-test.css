@@ -1,0 +1,26 @@
+.barcode-print-hint { margin-bottom: 16px; color: var(--muted); font-size: 14px; }
+.barcode-labels { display: grid; gap: 14px; }
+.barcode-label { padding: 16px; text-align: center; min-width: 0; }
+.barcode-label > p { color: var(--muted); font-size: 12px; }
+.barcode-label h2 { margin-top: 4px; font-size: 16px; font-weight: 750; }
+.barcode-label dl { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: 12px; }
+.barcode-label dl div { display: flex; gap: 5px; }
+.barcode-label dd { font-weight: 750; }
+.barcode-label img { width: min(100%, 300px); height: auto; margin: 10px auto 0; }
+.barcode-label .barcode-digits { color: #111; font: 14px ui-monospace, monospace; overflow-wrap: anywhere; }
+.barcode-scan-link { margin-top: 12px; }
+
+@media screen and (min-width: 650px) {
+  .barcode-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body:has(.barcode-sheet) { background: white; color: black; }
+  body:has(.barcode-sheet) :is(.topbar, .footer, .skip-link, .barcode-sheet .btn, .barcode-scan-link) { display: none; }
+  body:has(.barcode-sheet) .main { width: 100%; min-height: 0; padding: 0; }
+  .barcode-sheet { max-width: none; }
+  .barcode-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7mm; }
+  .barcode-label { break-inside: avoid; padding: 5mm 3mm; border: 1px solid #888; box-shadow: none; }
+  .barcode-label img { width: min(100%, 72mm); }
+}

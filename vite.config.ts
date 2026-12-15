@@ -15,7 +15,7 @@ function serviceWorker(): Plugin {
       const worker = readFileSync(new URL('./src/pwa/service-worker.js', import.meta.url), 'utf8');
       const publicAssets = ['manifest.webmanifest', 'brand.svg', 'icon-192.png', 'icon-512.png'];
       const files = ['index.html', ...Object.keys(bundle), ...publicAssets];
-      const paths = [...new Set(files)].sort().map(file => '/' + file);
+      const paths = [...new Set(files)].sort();
       const hash = createHash('sha256').update(worker).update(paths.join('\n'));
       for (const asset of publicAssets) hash.update(readFileSync(new URL('./public/' + asset, import.meta.url)));
       this.emitFile({

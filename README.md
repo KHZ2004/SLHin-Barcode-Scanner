@@ -102,6 +102,14 @@ The app uses React, strict TypeScript, Vite, Tailwind CSS, Lucide React, React R
 
 Publish the built directory on a static host configured to serve `index.html` for application routes such as `/scanner` and `/settings`. Route `/api/*` to the future backend in API mode. Serve `sw.js` with revalidation so updates are detected. The manifest provides standalone installation and temporary SLH icons. Use the browser's install menu where supported. On iPhone Safari, use **Share → Add to Home Screen**. The service worker caches the application shell and its static assets. Live inventory stays in the active application's query memory only. Previously fetched stock is marked stale on refresh or connection failure.
 
+### Deploy the mock demo to GitHub Pages
+
+1. Commit the complete project, including the `src/`, `public/`, and `tests/` folders and [the Pages workflow](.github/workflows/pages.yml). If uploading in a browser, verify that the repository shows the folders with their original structure.
+2. In the GitHub repository, under **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. On the **Actions** tab, run **Deploy mock app to GitHub Pages** on `main`. Later commits to `main` run the same workflow. Open the deployment URL when the run succeeds.
+
+The workflow publishes the compiled mock app. Its asset paths use the Pages repository path, and routes such as `/#/scanner` also work on reload. Use the published HTTPS URL on your phone and grant camera access when opening the scanner. [Vite GitHub Pages deployment guide](https://vite.dev/guide/static-deploy#github-pages)
+
 ## Project structure
 
 | Path | Responsibility |
