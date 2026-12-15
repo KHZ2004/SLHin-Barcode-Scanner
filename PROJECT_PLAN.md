@@ -2,9 +2,14 @@
 
 ## Current phase
 
-Phase 1.1 prepares the existing Product Enquiry and Stock Balance app for physical phone testing with fictional inventory for S.L.HIN ENTERPRISE SDN. BHD.
+Phase 2.1 provides a self-hosted C# mock API for Product Enquiry and Stock Balance, alongside the existing frontend catalog and approved dated Baygon snapshot.
 
 ## Completed
+
+- .NET 10 LTS API with the seven documented GET routes, OpenAPI, decimal-string models, structured validation and errors, retrieval timestamps, and embedded matching fixtures.
+- Backend provider interface, working mock provider, and unavailable SQL Server provider pending verified AutoCount mappings.
+- Local API frontend mode, distinct data-source labels, and startup scripts for both processes.
+- Backend HTTP integration tests, frontend fixture parity checks, and a read-only database discovery plan.
 
 - Responsive enquiry and compact keyboard-friendly search with exact barcode and item-code ranking, debounce, cancellation and pagination.
 - Continuous ZXing camera scanning with rear-facing preference, optional device controls and cleanup on exit or successful scan.
@@ -15,6 +20,8 @@ Phase 1.1 prepares the existing Product Enquiry and Stock Balance app for physic
 - Printable mock barcode labels for EAN-13, EAN-8, Code 128, and ITF-14, with tests for product and UOM matches.
 
 ## Technical decisions
+
+Phase 2.1 actual checks passed with 33 frontend tests, 26 backend HTTP tests, TypeScript, lint, frontend build and backend Release publish. A browser connected to the running C# API verified Baygon, refresh, failure, stale feedback and retry. See [the implementation report](backend/IMPLEMENTATION_REPORT.md).
 
 - Query the active provider through TanStack Query and keep only transient inventory in query memory.
 - Represent money and stock as decimal strings across the proposed API. Calculate derived quantities with decimal.js.
@@ -34,7 +41,7 @@ The user-approved Baygon snapshot is now included in the GitHub Pages mock catal
 
 - Verify physical barcode scanning on Android Chrome and iPhone Safari with trusted HTTPS. Record user-confirmed results for all four printed formats. Desktop browser automation and TLS checks do not count as physical device results.
 - Confirm AutoCount source fields, branch location mappings, pricing semantics, stock rules, and SDK compatibility with the AutoCount dealer.
-- Implement and verify the self-hosted read-only backend, reconcile its numbers to AutoCount reports, and establish authentication and network controls before pilot use with live data.
+- Implement the verified read-only AutoCount adapter, reconcile its numbers to AutoCount reports, and establish authentication and network controls before pilot use with live data.
 
 ## Later modules
 

@@ -2,7 +2,7 @@
 
 ## Scope
 
-SLH Smart Stock is an inventory enquiry app for S.L.HIN ENTERPRISE SDN. BHD. Version 1.0 covers Product Enquiry and Stock Balance with a fictional dataset and no authentication. Keep current changes within the requested scope.
+SLH Smart Stock is an inventory enquiry app for S.L.HIN ENTERPRISE SDN. BHD. Phase 2.1 adds a local C# mock API to Product Enquiry and Stock Balance. The approved Baygon fixture is a dated snapshot. Keep current changes within the requested scope.
 
 ## Technology and conventions
 
@@ -21,6 +21,14 @@ SLH Smart Stock is an inventory enquiry app for S.L.HIN ENTERPRISE SDN. BHD. Ver
 
 ## Verification
 
+The backend uses .NET 10 LTS and Microsoft.Data.SqlClient behind IInventoryProvider. SqlServerInventoryProvider remains unavailable until authorized discovery verifies mappings. Keep any .NET Framework SDK adapter separate. Development API access stays on loopback with approved local CORS origins.
+
+Use VITE_INVENTORY_MODE=api-mock for the local API. The autocount mode is preparatory and currently unavailable. GitHub Pages mode always uses frontend fixtures.
+
+Backend fixture changes should originate in the frontend fixtures. Regenerate the embedded catalog with node scripts/export-backend-fixtures.mjs and run the fixture parity test.
+
 Run `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build` before completion. Cover business logic regressions with focused tests. Test physical barcode scans on Android Chrome and iPhone Safari over trusted HTTPS before claiming device verification.
 
 Add later modules through feature routes and shared provider contracts. Keep an AutoCount SDK adapter separate from the general API and browser client.
+
+Also run dotnet test backend/SlhSmartStock.Api.Tests -c Release and a Release backend publish. Keep bin, obj, TestResults, backend artifacts and appsettings*.local.json out of Git. Record actual results and distinguish browser simulations from physical device testing.

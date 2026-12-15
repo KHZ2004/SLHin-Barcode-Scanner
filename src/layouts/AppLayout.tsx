@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { ScanBarcode, Search, Settings, FlaskConical } from 'lucide-react';
-import { inventory } from '../config/inventory';
+import { inventory, inventoryModeLabel } from '../config/inventory';
 import { snapshotProducts } from '../mocks/snapshots';
 import { PreferencesContext, readPreferences, settingsKey } from '../hooks/settings';
 
@@ -32,12 +32,12 @@ export function AppLayout() {
           {navigation.map(({ to, label, icon: Icon }) =>
             <NavLink key={to} to={to} end={to === '/'}><Icon size={17} /><span>{label}</span></NavLink>)}
         </nav>
-        {inventory.mode === 'mock' && <span className="mode"><FlaskConical size={15} /> Mock mode</span>}
+        <span className="mode"><FlaskConical size={15} />{inventoryModeLabel}</span>
       </div>
     </header>
     <main className="frame main" id="main" tabIndex={-1}><Outlet /></main>
     <footer className="frame footer"><span>SLH Smart Stock</span><span>{inventory.mode === 'mock'
       ? snapshotProducts.length ? 'Fictional samples and dated AutoCount snapshots' : 'Sample inventory · Fictional stock and prices'
-      : 'Inventory enquiry'}</span></footer>
+      : inventoryModeLabel}</span></footer>
   </PreferencesContext.Provider>;
 }

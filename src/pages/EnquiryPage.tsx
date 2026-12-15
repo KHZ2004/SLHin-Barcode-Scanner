@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CircleAlert, PackageSearch, ScanBarcode, Search, Wifi, X } from 'lucide-react';
-import { inventory } from '../config/inventory';
+import { inventory, inventoryModeLabel } from '../config/inventory';
 import { usePreferences } from '../hooks/settings';
 import { useOnline } from '../hooks/useOnline';
 import { Loading, Notice } from '../components/Feedback';
@@ -79,7 +79,7 @@ function Enquiry({ scanned, requestKey }: { scanned: string; requestKey: string 
       <span className={'connection' + (failed ? ' failed' : '')} role="status">
         {failed ? <CircleAlert size={16} /> : <Wifi size={16} />}
         {!canFetch ? 'Offline' : failed ? 'Connection unavailable' : health.isPending ? 'Checking connection' :
-          inventory.mode === 'mock' ? 'Mock inventory ready' : 'Inventory API connected'}
+          inventory.mode === 'mock' ? 'Mock inventory ready' : inventoryModeLabel + ' connected'}
       </span>
     </div>
     <form className="card search-card" onSubmit={event => { event.preventDefault(); search.submit(); }}>

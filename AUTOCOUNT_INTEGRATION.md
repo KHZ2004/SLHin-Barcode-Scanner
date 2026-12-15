@@ -2,6 +2,14 @@
 
 ## Architecture
 
+Phase 2.1 implements the local mock API under backend/SlhSmartStock.Api using .NET 10 LTS. Start it using scripts/Start-ApiMock.ps1 and use scripts/Start-FrontendApi.ps1 for the React client. See [backend documentation](backend/README.md) for the implemented contract and configuration.
+
+The SQL Server provider returns mapping_unverified with HTTP 503. It references Microsoft.Data.SqlClient and prepares a connection-string options boundary without opening a database connection. The [read-only discovery plan](backend/DATABASE_DISCOVERY_PLAN.md) requires authorized access before mappings can be implemented.
+
+The health data includes dataMode (mock or future autocount) and provider, alongside source=api. Snapshot details preserve the original date separately from the successful server retrieval timestamp. BranchStockBalance and stockTotal support reportedQuantities and derived equivalentQuantities keyed by UOM. The stock endpoint keeps its array shape, and company totals are included in details.
+
+The current OpenAPI schema is available at http://127.0.0.1:5080/openapi/v1.json.
+
 React and TypeScript frontend → self-hosted ASP.NET Core Web API → verified AutoCount SQL Server read access and/or isolated AutoCount SDK adapter.
 
 The frontend calls a product-focused HTTP contract. The self-hosted API owns authorization, branch mapping, request validation, timestamping, and translation from AutoCount records into the inventory model. Keep database and SDK connectivity behind separate data-access interfaces.

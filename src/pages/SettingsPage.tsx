@@ -1,6 +1,6 @@
 import { Settings2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { inventory } from '../config/inventory';
+import { inventory, inventoryModeLabel } from '../config/inventory';
 import { snapshotProducts } from '../mocks/snapshots';
 import { usePreferences } from '../hooks/settings';
 
@@ -33,7 +33,7 @@ export default function SettingsPage() {
       <p>{inventory.mode === 'mock'
         ? snapshotProducts.length ? 'Local inventory includes fictional samples and dated AutoCount snapshots.'
           : 'Mock inventory uses fictional stock, prices, and item codes.'
-        : 'Inventory API configured for this installation.'}</p>
+        : inventoryModeLabel + ' configured for this installation.'}</p>
       {inventory.mode === 'mock' && <Link to="/barcode-test" className="back-link">Printable barcode test labels</Link>}
     </section>
   </div>;

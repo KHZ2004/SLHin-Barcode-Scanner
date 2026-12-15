@@ -2,17 +2,20 @@ import type {
   Branch, BranchStockBalance, ConnectionStatus, InventoryProvider,
   ProductDetails, SearchOptions, SearchPage, SellingPrice,
 } from '../models/inventory';
-import { requestJson } from './transport';
+import { InventoryError, requestJson } from './transport';
 
 export class AutoCountApiProvider implements InventoryProvider {
   readonly mode = 'api';
   private readonly baseUrl: string;
 
-  constructor(baseUrl: string) {
+  constructor(baseUrl: string, readonly dataMode: 'mock' | 'autocount' = 'mock') {
     this.baseUrl = baseUrl.trim().replace(/\/+$/, '');
   }
 
   private get<T>(path: string, params: Record<string, string> = {}, signal?: AbortSignal) {
+    if (this.dataMode === 'autocount') {
+      return Promise.reject<T>(new InventoryError('integration_unavailable', 'AutoCount integration is pending verified database mappings.'));
+    }
     const query = new URLSearchParams(params).toString();
     return requestJson<T>(this.baseUrl + '/api' + path + (query ? '?' + query : ''), signal);
   }
@@ -56,7 +59,11 @@ export class AutoCountApiProvider implements InventoryProvider {
     return this.get<Branch[]>('/branches', {}, signal);
   }
 
-  checkConnectionStatus(signal?: AbortSignal) {
-    return this.get<ConnectionStatus>('/health', {}, signal);
+  async checkConnectionStatus(signal?: AbortSignal) {
+    const status = await this.get<ConnectionStatus>('/health', {}, signal);
+    if (status.dataMode !== this.dataMode) {
+      throw new InventoryError('mode_mismatch', 'The backend data mode does not match the configured frontend mode.');
+    }
+    return status;
   }
 }

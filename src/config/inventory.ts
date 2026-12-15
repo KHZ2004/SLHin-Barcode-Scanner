@@ -11,7 +11,11 @@ export interface InventoryEnvironment {
 }
 
 export function createInventoryProvider(env: InventoryEnvironment): InventoryProvider {
-  if (env.VITE_INVENTORY_MODE === 'api') return new AutoCountApiProvider(env.VITE_INVENTORY_API_BASE_URL ?? '');
+  const mode = env.VITE_INVENTORY_MODE ?? 'mock';
+  if (mode === 'api' || mode === 'api-mock' || mode === 'autocount') {
+    return new AutoCountApiProvider(env.VITE_INVENTORY_API_BASE_URL ?? '', mode === 'autocount' ? 'autocount' : 'mock');
+  }
+  if (mode !== 'mock') throw new Error('Unknown inventory mode. Use mock, api-mock, or autocount.');
   const latency = Number(env.VITE_MOCK_LATENCY_MS ?? 240);
   return new MockInventoryProvider(Number.isFinite(latency) ? Math.max(0, latency) : 240,
     () => env.VITE_MOCK_FAILURE === 'true');
@@ -25,3 +29,5 @@ export function defaultRefresh(env: InventoryEnvironment) {
 const environment = import.meta.env.MODE === 'pages' ? {} : import.meta.env;
 export const inventory = createInventoryProvider(environment);
 export const refreshSeconds = defaultRefresh(environment);
+export const inventoryModeLabel = inventory.mode === 'mock' ? 'Frontend mock'
+  : inventory instanceof AutoCountApiProvider && inventory.dataMode === 'autocount' ? 'AutoCount API' : 'Backend mock';

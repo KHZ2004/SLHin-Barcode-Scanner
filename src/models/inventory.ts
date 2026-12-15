@@ -28,6 +28,7 @@ export interface SellingPrice {
 export interface StockQuantity {
   baseQuantity: DecimalText;
   reportedQuantities?: Partial<Record<string, DecimalText>>;
+  equivalentQuantities?: Partial<Record<string, DecimalText>>;
 }
 export interface BranchStockBalance extends StockQuantity { branchCode: string }
 export interface ProductSnapshot { source: string; date: string }
@@ -44,7 +45,13 @@ export type MatchKind = 'barcode' | 'item-code' | 'keyword';
 export interface ProductSearchResult extends Product { match: MatchKind; matchedUoms: string[] }
 export interface SearchPage { items: ProductSearchResult[]; total: number; page: number; pageSize: number; exactBarcodeCount: number }
 export interface SearchOptions { includeInactive: boolean; hideMarked: boolean; page: number; pageSize: number }
-export interface ConnectionStatus { connected: boolean; checkedAt: string; source: 'mock' | 'api' }
+export interface ConnectionStatus {
+  connected: boolean;
+  checkedAt: string;
+  source: 'mock' | 'api';
+  dataMode?: 'mock' | 'autocount';
+  provider?: string;
+}
 export type ApiResponse<T> = { data: T; retrievedAt: string } | { error: { code: string; message: string } };
 export interface InventoryProvider {
   readonly mode: 'mock' | 'api';

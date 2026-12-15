@@ -4,6 +4,8 @@ SLH Smart Stock is a mobile-first product enquiry and branch stock application f
 
 ## Run locally
 
+For the C# backend workflow, see [Run with the local C# API](#run-with-the-local-c-api).
+
 Install Node.js 22.12 or newer LTS and npm. From the project directory run:
 
 ```sh
@@ -21,6 +23,16 @@ Open the localhost URL printed by Vite. On Windows, use `npm.cmd` if your PowerS
 | `npm run lint` | Run ESLint |
 | `npm run build` | Type-check and build the production app into `dist/` |
 | `npm run preview` | Preview the built app locally, including the service worker |
+
+## Run with the local C# API
+
+Phase 2.1 adds a separate ASP.NET Core backend targeting .NET 10 LTS. Install the .NET 10 SDK, then run scripts/Start-ApiMock.ps1 and scripts/Start-FrontendApi.ps1 in separate PowerShell terminals. On systems with scripts disabled, invoke each using powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File followed by its path.
+
+Open http://127.0.0.1:5175/. The badge shows Backend mock. The backend listens on http://127.0.0.1:5080, and its OpenAPI document is at http://127.0.0.1:5080/openapi/v1.json. The scripts detect this workstation's portable runtimes and tools on PATH. Stop an older server using port 5175 before starting the API frontend.
+
+VITE_INVENTORY_MODE supports mock for browser fixtures, api-mock for the C# mock API, and autocount for the currently unavailable future integration. The legacy api value remains an alias for api-mock. For local API mode set VITE_INVENTORY_API_BASE_URL to http://127.0.0.1:5080 and restart Vite. GitHub Pages builds continue selecting frontend fixtures.
+
+See [backend setup and API contract](backend/README.md) for installation, startup, secret configuration, tests and failure simulation. The [database discovery plan](backend/DATABASE_DISCOVERY_PLAN.md) describes later authorized read-only work.
 
 ## Use the enquiry
 
@@ -94,7 +106,7 @@ Copy `.env.example` to `.env.local` and restart Vite after editing it. Vite embe
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_INVENTORY_MODE` | `mock` | `mock` for sample data, `api` for the proposed self-hosted API |
+| `VITE_INVENTORY_MODE` | `mock` | `mock` for browser fixtures, `api-mock` (or legacy `api`) for the local backend, `autocount` for the currently unavailable future integration |
 | `VITE_INVENTORY_API_BASE_URL` | Empty | Same-origin by default. For a separate API origin, set its HTTPS base URL without the `/api` suffix |
 | `VITE_INVENTORY_REFRESH_SECONDS` | `15` | Initial open product refresh interval. Use 0 to disable or a value of at least 5 |
 | `VITE_MOCK_LATENCY_MS` | `240` | Simulated provider delay in milliseconds |
@@ -125,7 +137,8 @@ The workflow publishes the compiled mock app. Its asset paths use the Pages repo
 | `src/utils`, `src/styles`, `src/pwa`, `public` | Decimal formatting, styles, service worker, and install assets |
 | `tests` | Automated inventory, transport, and camera lifecycle tests |
 | `scripts` | Windows PowerShell startup for private Wi-Fi HTTPS testing |
+| `backend` | .NET API, providers, embedded fixtures, HTTP tests, and discovery plan |
 
 ## Integration and limitations
 
-The HTTP provider is ready for the proposed internal contract. A backend implementation, verified AutoCount mappings, access controls, and physical phone testing are required for live rollout. See [AutoCount integration](AUTOCOUNT_INTEGRATION.md) and the [project plan](PROJECT_PLAN.md). The current version is scoped to a private mock-data deployment or local development.
+The HTTP provider communicates with the implemented local C# mock API. The SQL provider returns HTTP 503 pending verified mappings. Live rollout requires the verified adapter, access controls, stock report reconciliation, and physical phone testing. See [AutoCount integration](AUTOCOUNT_INTEGRATION.md) and the [project plan](PROJECT_PLAN.md).
