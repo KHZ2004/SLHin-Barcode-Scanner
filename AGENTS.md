@@ -1,0 +1,26 @@
+# Repository instructions
+
+## Scope
+
+SLH Smart Stock is an inventory enquiry app for S.L.HIN ENTERPRISE SDN. BHD. Version 1.0 covers Product Enquiry and Stock Balance with a fictional dataset and no authentication. Keep current changes within the requested scope.
+
+## Technology and conventions
+
+- Use React, strict TypeScript, Vite, Tailwind CSS, React Router, TanStack Query, Lucide, and ZXing Browser. Use the project's native controls and reusable components where suitable.
+- Keep routing, product features, providers, models, fixtures, and styles separate. Support dynamic branches and UOMs through the data provider.
+- Preserve codes and barcodes as strings. Use decimal strings at the API boundary and decimal-safe calculations for equivalents, currency, and totals.
+- Treat missing values separately from zero. Display negative stock and sum only base-unit quantities. Keep sample pricing and stock visibly fictional.
+
+## Integration boundaries
+
+- Keep mock and API modes independent. API errors may preserve and label the last successful data as stale. Never silently substitute mock inventory.
+- Do not use Inistate, Firebase, Supabase, hosted database subscriptions, synchronization platforms, or paid providers for this project.
+- Do not invent AutoCount schemas, SDK methods, or official endpoints. Validate mapping and stock calculations with the dealer.
+- Preserve read-only operation. Never issue direct SQL writes against AutoCount. Future inventory postings require a verified and supported integration path.
+- Keep credentials on the backend and live data out of service worker caches, offline storage, and public unauthenticated deployments.
+
+## Verification
+
+Run `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build` before completion. Cover business logic regressions with focused tests. Test physical barcode scans on Android Chrome and iPhone Safari over trusted HTTPS before claiming device verification.
+
+Add later modules through feature routes and shared provider contracts. Keep an AutoCount SDK adapter separate from the general API and browser client.
