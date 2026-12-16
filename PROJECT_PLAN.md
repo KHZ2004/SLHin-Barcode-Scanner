@@ -1,5 +1,10 @@
 # SLH Smart Stock project plan
 
+Current direction, 16 December 2026. The published GitHub Pages application is the baseline. Local development and production previews use the same frontend catalog, defaults, hash routes and labels. Start-Local.ps1 builds and previews this application on port 5175. The old Start-FrontendApi.ps1 forwards to that command. The C# API and its tests remain future integration work. Earlier API-mode instructions below record the previous phase.
+
+Baseline verification passed with 35 frontend tests, 26 backend tests, type checking, linting, frontend build and backend Release publish. A clean browser comparison with C# stopped found matching local and published product details, status labels, settings, barcode lookup, hash-route reload and PWA readiness.
+
+
 ## Current phase
 
 Phase 2.1 provides a self-hosted C# mock API for Product Enquiry and Stock Balance, alongside the existing frontend catalog and approved dated Baygon snapshot.

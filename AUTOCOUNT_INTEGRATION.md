@@ -1,5 +1,8 @@
 # AutoCount 2.2 integration
 
+Current direction, 16 December 2026. The published GitHub Pages application is the baseline. Local development and production previews use the same frontend catalog, defaults, hash routes and labels. Start-Local.ps1 builds and previews this application on port 5175. The old Start-FrontendApi.ps1 forwards to that command. The C# API and its tests remain future integration work. Earlier API-mode instructions below record the previous phase.
+
+
 ## Architecture
 
 Local React API development can use Vite's /api proxy, configured with VITE_INVENTORY_MODE=api-mock, an empty VITE_INVENTORY_API_BASE_URL, and SLH_DEV_API_TARGET=http://127.0.0.1:5080. The proxy accepts loopback targets only. GitHub Pages builds remain independent frontend mock apps. Future deployment will host the application securely on the company server after verified integration.

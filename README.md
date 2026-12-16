@@ -4,7 +4,7 @@ SLH Smart Stock is a mobile-first product enquiry and branch stock application f
 
 ## Run locally
 
-For the C# backend workflow, see [Run with the local C# API](#run-with-the-local-c-api).
+For the published application preview, see [Run the same application locally](#run-the-same-application-locally).
 
 Install Node.js 22.12 or newer LTS and npm. From the project directory run:
 
@@ -24,17 +24,13 @@ Open the localhost URL printed by Vite. On Windows, use `npm.cmd` if your PowerS
 | `npm run build` | Type-check and build the production app into `dist/` |
 | `npm run preview` | Preview the built app locally, including the service worker |
 
-## Run with the local C# API
+## Run the same application locally
 
-Phase 2.1 adds a separate ASP.NET Core backend targeting .NET 10 LTS. Install the .NET 10 SDK, then run scripts/Start-ApiMock.ps1 and scripts/Start-FrontendApi.ps1 in separate PowerShell terminals. On systems with scripts disabled, invoke each using powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File followed by its path.
+The GitHub Pages application is the product baseline. Local development and production previews use its catalog, defaults, hash navigation and labels. Historical API environment variables no longer switch the standard app to C#.
 
-Open http://127.0.0.1:5175/. The badge shows Backend mock. The backend listens on http://127.0.0.1:5080, and its OpenAPI document is at http://127.0.0.1:5080/openapi/v1.json. The scripts detect this workstation's portable runtimes and tools on PATH. Stop an older server using port 5175 before starting the API frontend.
+Run powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File ./scripts/Start-Local.ps1 from the repository root. It builds the Pages application for the local root path and serves it at http://127.0.0.1:5175/. Both versions show Frontend mock and Mock inventory ready. Use npm run dev for editing with live reload.
 
-VITE_INVENTORY_MODE supports mock for browser fixtures, api-mock for the C# mock API, and autocount for the currently unavailable future integration. The legacy api value remains an alias for api-mock. For local API mode leave VITE_INVENTORY_API_BASE_URL empty and restart Vite. Vite forwards /api requests to SLH_DEV_API_TARGET, defaulting to http://127.0.0.1:5080, and binds the API frontend to loopback. An explicit VITE_INVENTORY_API_BASE_URL can also select direct local API requests using the approved CORS configuration.
-
-The environments stay independent. GitHub Pages builds always select frontend fixtures for mobile UI and physical scanner testing. Local API development exercises React communication with the C# mock backend. The Pages app continues working when that backend is stopped.
-
-See [backend setup and API contract](backend/README.md) for installation, startup, secret configuration, tests and failure simulation. The [database discovery plan](backend/DATABASE_DISCOVERY_PLAN.md) describes later authorized read-only work.
+The C# source and tests remain available as future integration work. A backend-dependent feature must first have a deployment design supported by the published application. The old Start-FrontendApi.ps1 command now starts the same local preview.
 
 ## Use the enquiry
 
@@ -108,7 +104,7 @@ Copy `.env.example` to `.env.local` and restart Vite after editing it. Vite embe
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_INVENTORY_MODE` | `mock` | `mock` for browser fixtures, `api-mock` (or legacy `api`) for the local backend, `autocount` for the currently unavailable future integration |
+| VITE_INVENTORY_MODE | Reserved | Used by provider unit tests and future integration code. The standard app always follows the published frontend catalog. |
 | `VITE_INVENTORY_API_BASE_URL` | Empty | Same-origin by default. For a separate API origin, set its HTTPS base URL without the `/api` suffix |
 | `VITE_INVENTORY_REFRESH_SECONDS` | `15` | Initial open product refresh interval. Use 0 to disable or a value of at least 5 |
 | `VITE_MOCK_LATENCY_MS` | `240` | Simulated provider delay in milliseconds |
@@ -143,4 +139,4 @@ The workflow publishes the compiled mock app. Its asset paths use the Pages repo
 
 ## Integration and limitations
 
-The HTTP provider communicates with the implemented local C# mock API. The SQL provider returns HTTP 503 pending verified mappings. Live rollout requires the verified adapter, access controls, stock report reconciliation, and physical phone testing. See [AutoCount integration](AUTOCOUNT_INTEGRATION.md) and the [project plan](PROJECT_PLAN.md).
+The standard application uses the published frontend catalog in every environment. The C# API and HTTP provider remain separately testable future integration work. Live rollout requires verified mappings, protected access and deployment compatible with the published app.

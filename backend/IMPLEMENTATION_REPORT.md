@@ -1,5 +1,10 @@
 # Phase 2.1 implementation and testing report
 
+Current direction, 16 December 2026. The published GitHub Pages application is the baseline. Local development and production previews use the same frontend catalog, defaults, hash routes and labels. Start-Local.ps1 builds and previews this application on port 5175. The old Start-FrontendApi.ps1 forwards to that command. The C# API and its tests remain future integration work. Earlier API-mode instructions below record the previous phase.
+
+The revised baseline passed 35 frontend tests, 26 backend tests, type checking, linting, frontend build and backend Release publish. With C# stopped, a clean Chromium comparison confirmed matching local and published badges, status, Baygon description, classifications, prices, stock, snapshot date and settings. Barcode lookup, hash-route reload, four printable labels and PWA readiness also passed. Neither app issued API requests. Physical phone verification remains pending.
+
+
 Prepared 15 December 2026 for S.L.HIN ENTERPRISE SDN. BHD.
 
 ## Delivered API

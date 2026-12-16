@@ -26,7 +26,8 @@ export function defaultRefresh(env: InventoryEnvironment) {
   return Number.isFinite(seconds) && (seconds === 0 || seconds >= 5) ? seconds : 15;
 }
 
-const environment = import.meta.env.MODE === 'pages' ? {} : import.meta.env;
+// The application uses the same published catalog and defaults in every build.
+const environment: InventoryEnvironment = {};
 export const inventory = createInventoryProvider(environment);
 export const refreshSeconds = defaultRefresh(environment);
 export const inventoryModeLabel = inventory.mode === 'mock' ? 'Frontend mock'

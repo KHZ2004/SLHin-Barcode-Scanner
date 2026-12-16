@@ -23,9 +23,9 @@ SLH Smart Stock is an inventory enquiry app for S.L.HIN ENTERPRISE SDN. BHD. Pha
 
 The backend uses .NET 10 LTS and Microsoft.Data.SqlClient behind IInventoryProvider. SqlServerInventoryProvider remains unavailable until authorized discovery verifies mappings. Keep any .NET Framework SDK adapter separate. Development API access stays on loopback with approved local CORS origins.
 
-Use VITE_INVENTORY_MODE=api-mock for the local API. The autocount mode is preparatory and currently unavailable. GitHub Pages mode always uses frontend fixtures.
+The published GitHub Pages application is the product baseline. Local development and production builds must use the same frontend fixtures, defaults, hash routing, screens and labels. Historical API environment variables must not change the standard application's data source.
 
-Preserve the two development environments. Local API mode can use Vite's loopback /api proxy with an empty VITE_INVENTORY_API_BASE_URL and SLH_DEV_API_TARGET. GitHub Pages must remain functional when the local backend is stopped. Public tunnels, public backend exposure and cloud services are outside the authorized scope.
+Keep the C# API as separately testable future integration work. The standard local app must match the published app and run while C# is stopped. Any future backend-dependent feature needs a deployment design that works for the published app. Public tunnels, public backend exposure and cloud services are outside the authorized scope.
 
 Backend fixture changes should originate in the frontend fixtures. Regenerate the embedded catalog with node scripts/export-backend-fixtures.mjs and run the fixture parity test.
 
