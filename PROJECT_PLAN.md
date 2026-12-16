@@ -21,7 +21,9 @@ Phase 2.1 provides a self-hosted C# mock API for Product Enquiry and Stock Balan
 
 ## Technical decisions
 
-Phase 2.1 actual checks passed with 33 frontend tests, 26 backend HTTP tests, TypeScript, lint, frontend build and backend Release publish. A browser connected to the running C# API verified Baygon, refresh, failure, stale feedback and retry. See [the implementation report](backend/IMPLEMENTATION_REPORT.md).
+The user confirmed two independent environments. GitHub Pages uses frontend fixtures for phone tests. Local API development uses the C# mock backend through a loopback Vite proxy configured by environment variables. Company-server deployment and AutoCount connectivity remain future phases.
+
+Phase 2.1 actual checks passed with 35 frontend tests, 26 backend HTTP tests, TypeScript, lint, frontend build and backend Release publish. A browser connected through the local proxy to C# verified Baygon, refresh, failure, stale feedback and retry. The published GitHub app also passed Baygon checks while C# was stopped. See [the implementation report](backend/IMPLEMENTATION_REPORT.md).
 
 - Query the active provider through TanStack Query and keep only transient inventory in query memory.
 - Represent money and stock as decimal strings across the proposed API. Calculate derived quantities with decimal.js.

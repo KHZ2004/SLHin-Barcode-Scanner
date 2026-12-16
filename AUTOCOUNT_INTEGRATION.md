@@ -2,6 +2,8 @@
 
 ## Architecture
 
+Local React API development can use Vite's /api proxy, configured with VITE_INVENTORY_MODE=api-mock, an empty VITE_INVENTORY_API_BASE_URL, and SLH_DEV_API_TARGET=http://127.0.0.1:5080. The proxy accepts loopback targets only. GitHub Pages builds remain independent frontend mock apps. Future deployment will host the application securely on the company server after verified integration.
+
 Phase 2.1 implements the local mock API under backend/SlhSmartStock.Api using .NET 10 LTS. Start it using scripts/Start-ApiMock.ps1 and use scripts/Start-FrontendApi.ps1 for the React client. See [backend documentation](backend/README.md) for the implemented contract and configuration.
 
 The SQL Server provider returns mapping_unverified with HTTP 503. It references Microsoft.Data.SqlClient and prepares a connection-string options boundary without opening a database connection. The [read-only discovery plan](backend/DATABASE_DISCOVERY_PLAN.md) requires authorized access before mappings can be implemented.

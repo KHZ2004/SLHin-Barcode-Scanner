@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { BlockList, isIPv4 } from 'node:net';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwind from '@tailwindcss/vite';
@@ -59,9 +59,39 @@ function phoneTestConfig(): { server: import('vite').ServerOptions; lanOnly: Plu
   };
 }
 
-export default defineConfig(({ command, isPreview }) => {
+export default defineConfig(({ command, isPreview, mode }) => {
   const phone = command === 'serve' && !isPreview ? phoneTestConfig() : undefined;
   const plugins = [react(), tailwind(), serviceWorker()];
   if (phone) plugins.push(phone.lanOnly);
-  return { plugins, server: phone?.server };
+  const environment = loadEnv(mode, process.cwd(), '');
+  const apiMock = environment.VITE_INVENTORY_MODE === 'api-mock' || environment.VITE_INVENTORY_MODE === 'api';
+  let localApi: import('vite').ServerOptions | undefined;
+  if (command === 'serve' && !isPreview && mode !== 'pages' && apiMock) {
+    localApi = { host: '127.0.0.1', strictPort: true };
+    if (!environment.VITE_INVENTORY_API_BASE_URL?.trim()) {
+      const target = new URL(environment.SLH_DEV_API_TARGET || 'http://127.0.0.1:5080');
+      if (!['localhost', '127.0.0.1', '[::1]'].includes(target.hostname) ||
+          !['http:', 'https:'].includes(target.protocol) || target.username || target.password ||
+          target.pathname !== '/' || target.search || target.hash)
+        throw new Error('SLH_DEV_API_TARGET must be a loopback HTTP(S) origin.');
+      localApi.proxy = {
+        '/api': {
+          target: target.origin,
+          changeOrigin: true,
+          proxyTimeout: 5000,
+          configure(proxy) {
+            proxy.on('error', (_error, _request, response) => {
+              if ('writeHead' in response && !response.headersSent) {
+                response.writeHead(503, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+                response.end(JSON.stringify({ error: {
+                  code: 'unavailable', message: 'The local inventory API is unavailable. Start the C# backend and retry.',
+                } }));
+              }
+            });
+          },
+        },
+      };
+    }
+  }
+  return { plugins, server: phone?.server ?? localApi };
 });

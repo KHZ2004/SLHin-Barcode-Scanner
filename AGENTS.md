@@ -25,6 +25,8 @@ The backend uses .NET 10 LTS and Microsoft.Data.SqlClient behind IInventoryProvi
 
 Use VITE_INVENTORY_MODE=api-mock for the local API. The autocount mode is preparatory and currently unavailable. GitHub Pages mode always uses frontend fixtures.
 
+Preserve the two development environments. Local API mode can use Vite's loopback /api proxy with an empty VITE_INVENTORY_API_BASE_URL and SLH_DEV_API_TARGET. GitHub Pages must remain functional when the local backend is stopped. Public tunnels, public backend exposure and cloud services are outside the authorized scope.
+
 Backend fixture changes should originate in the frontend fixtures. Regenerate the embedded catalog with node scripts/export-backend-fixtures.mjs and run the fixture parity test.
 
 Run `npm test`, `npm run typecheck`, `npm run lint`, and `npm run build` before completion. Cover business logic regressions with focused tests. Test physical barcode scans on Android Chrome and iPhone Safari over trusted HTTPS before claiming device verification.

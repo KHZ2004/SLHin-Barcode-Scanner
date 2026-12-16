@@ -6,3 +6,10 @@ coverage/
 !.env.example
 *.local
 /local-snapshots/
+**/bin/
+**/obj/
+**/TestResults/
+backend/**/appsettings*.local.json
+backend/**/*.pfx
+backend/**/*.pem
+backend/artifacts/
